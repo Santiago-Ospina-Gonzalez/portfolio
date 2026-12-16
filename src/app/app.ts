@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 
 interface Project {
@@ -9,42 +9,39 @@ interface Project {
   technologies: string;
   features: string[];
   repository: string;
-  liveUrl: string;
+  liveUrl?: string;
 }
 
 const PROJECTS: Project[] = [
   {
-    name: 'Portfolio Angular',
-    category: 'Angular · Portfolio',
-    objective: 'Presentar el catálogo de proyectos y demostrar un flujo completo de construcción y publicación con Angular.',
-    type: 'Portafolio digital responsive con vista moderna y modo retro.',
-    technologies: 'Angular 20, TypeScript, HTML, CSS y GitHub Actions.',
-    features: ['Perfil profesional', 'Catálogo interactivo de proyectos', 'Vista moderna y escritorio retro', 'Despliegue automático en GitHub Pages'],
-    repository: 'https://github.com/Santiago-Ospina-Gonzalez/portfolio',
-    liveUrl: 'https://santiago-ospina-gonzalez.github.io/portfolio/'
+    name: 'EnHorario',
+    category: 'Flutter · Spring Boot · En equipo',
+    objective: 'Consultar tiempos de espera en establecimientos y gestionar turnos. Mi aporte: backend, base de datos, despliegue y funciones principales en Flutter.',
+    type: 'App móvil con API REST.',
+    technologies: 'Flutter, Dart, Spring Boot, PostgreSQL, Docker y Railway.',
+    features: ['Mapa y ubicación', 'Solicitud de turnos', 'Estimación del tiempo de espera', 'Favoritos'],
+    repository: 'https://github.com/ProyectoEnHorario'
   },
   {
-    name: 'Front-end',
-    category: 'Angular · Frontend',
-    objective: 'Servir como base para desarrollar una aplicación web con Angular.',
-    type: 'Aplicación web frontend de una sola página (SPA).',
-    technologies: 'Angular 19, TypeScript 5.7, HTML5, CSS3, RxJS, Node.js, Jasmine y Karma.',
-    features: ['Página de bienvenida', 'Diseño responsive', 'Rutas y estructura para nuevos componentes', 'Enlaces a documentación y redes de Angular'],
-    repository: 'https://github.com/Santiago-Ospina-Gonzalez/Front-end',
-    liveUrl: 'https://santiago-ospina-gonzalez.github.io/Front-end/'
+    name: 'Chatbot en español',
+    category: 'Python · Procesamiento de lenguaje natural',
+    objective: 'Reducir la gestión manual de correo y calendario.',
+    type: 'Asistente con clasificador de intenciones.',
+    technologies: 'Python, spaCy, NLTK, Gmail/IMAP, Google Calendar API y OAuth.',
+    features: ['Clasificación de 11 categorías de intención', '7 acciones de correo', '4 acciones de calendario'],
+    repository: 'https://github.com/Santiago-Ospina-Gonzalez/ChatBot'
   },
   {
-    name: 'Uceva Astro Angular',
-    category: 'SPA · SSG',
-    objective: 'Comparar una aplicación Angular SPA con una aplicación Astro SSG en rendimiento, tamaño y experiencia de desarrollo.',
-    type: 'Monorepo educativo de aplicaciones web frontend.',
-    technologies: 'Angular 20, TypeScript, Astro 5, Angular Router, RxJS, Bootstrap, Jest, HTML, SCSS, CSS, Node.js y npm.',
-    features: ['Blog tecnológico en Angular y Astro', 'Rutas para portada, artículos y sección Sobre el blog', 'Componentes y servicios tipados reutilizables', 'Comparación de tiempos y tamaño de construcción'],
-    repository: 'https://github.com/Santiago-Ospina-Gonzalez/Uceva-Astro-Angular-SSG-SPA-Taller',
-    liveUrl: 'https://santiago-ospina-gonzalez.github.io/Uceva-Astro-Angular-SSG-SPA-Taller/'
+    name: 'OvaHub',
+    category: 'Angular · Educación',
+    objective: 'Ofrecer objetos virtuales de aprendizaje con ejercicios interactivos.',
+    type: 'Plataforma web.',
+    technologies: 'Angular, TypeScript, HTML y CSS.',
+    features: ['Análisis Numérico', 'Matemáticas Discretas', 'Costos y Presupuestos', 'Ejercicios interactivos de cálculo'],
+    repository: 'https://github.com/Santiago-Ospina-Gonzalez/ova-hub'
   },
   {
-    name: 'Uceva Angular Modularidad',
+    name: 'Catálogo modular con Angular',
     category: 'Angular · Arquitectura modular',
     objective: 'Practicar la organización de una aplicación Angular por módulos, componentes, servicios e interfaces tipadas.',
     type: 'Aplicación web frontend con módulos lazy-loaded.',
@@ -54,7 +51,7 @@ const PROJECTS: Project[] = [
     liveUrl: 'https://santiago-ospina-gonzalez.github.io/Uceva-Angular-Taller-Modularidad/'
   },
   {
-    name: 'Angular-NodeJS Client-Server',
+    name: 'Arquitectura cliente-servidor',
     category: 'Angular · NodeJS · Client-Server',
     objective: 'Practicar una arquitectura cliente-servidor integrando una interfaz Angular con un backend NodeJS.',
     type: 'Aplicación web Angular con API REST NodeJS.',
@@ -77,6 +74,11 @@ export class App {
   protected retroMode = false;
   protected activeWindow: 'sobre-mi' | 'proyectos' | 'contacto' | null = null;
   protected selectedProject: Project | null = null;
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    this.closeWindow();
+  }
 
   protected toggleDesign(): void {
     this.retroMode = !this.retroMode;
